@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Tap Play our song to start music');
   }
 
-  $('#memories')?.scrollIntoView({behavior: 'smooth'});
+  $('memories')?.scrollIntoView({behavior: 'smooth'});
 });
 
   const music = $('bgMusic'), musicBtn = $('musicBtn');
