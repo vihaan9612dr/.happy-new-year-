@@ -61,44 +61,46 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (error) {
     console.log('Tap Play our song to start music');
   }
-// Floating heart explosion 💗
-const heartStyle = document.createElement('style');
-heartStyle.textContent = `
-.flying-heart {
-  position: fixed;
-  z-index: 99999;
-  pointer-events: none;
-  font-size: 22px;
-  animation: heartFly 2s ease-out forwards;
-}
-@keyframes heartFly {
-  0% {
-    transform: translate(0, 0) scale(0.5) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--x), var(--y)) scale(1.5) rotate(360deg);
-    opacity: 0;
-  }
-}`;
-if (!document.getElementById('heartEffectStyle')) {
-  heartStyle.id = 'heartEffectStyle';
-  document.head.appendChild(heartStyle);
-}
+// Romantic heart explosion 💗
+const btn = $('beginBtn');
+const rect = btn.getBoundingClientRect();
 
-for (let i = 0; i < 35; i++) {
-  const heart = document.createElement('span');
-  heart.className = 'flying-heart';
-  heart.textContent = ['💗', '💕', '💖', '❤️', '💘'][i % 5];
+const heartEmojis = ['💗', '💕', '💖', '❤️', '💘'];
 
-  heart.style.left = '50%';
-  heart.style.top = '55%';
-  heart.style.setProperty('--x', `${Math.random() * 500 - 250}px`);
-  heart.style.setProperty('--y', `${Math.random() * -500 - 50}px`);
-  heart.style.animationDelay = `${Math.random() * 0.5}s`;
+for (let i = 0; i < 45; i++) {
+  const heart = document.createElement('div');
+
+  heart.textContent = heartEmojis[
+    Math.floor(Math.random() * heartEmojis.length)
+  ];
+
+  heart.style.position = 'fixed';
+  heart.style.left = (rect.left + rect.width / 2) + 'px';
+  heart.style.top = (rect.top + rect.height / 2) + 'px';
+  heart.style.fontSize = (18 + Math.random() * 20) + 'px';
+  heart.style.pointerEvents = 'none';
+  heart.style.zIndex = '999999';
 
   document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 2700);
+
+  const x = (Math.random() - 0.5) * 400;
+  const y = -100 - Math.random() * 450;
+
+  const animation = heart.animate([
+    {
+      transform: 'translate(0, 0) scale(0.3) rotate(0deg)',
+      opacity: 1
+    },
+    {
+      transform: `translate(${x}px, ${y}px) scale(1.4) rotate(360deg)`,
+      opacity: 0
+    }
+  ], {
+    duration: 1800 + Math.random() * 1000,
+    easing: 'cubic-bezier(.15,.7,.3,1)'
+  });
+
+  animation.onfinish = () => heart.remove();
 }
   $('memories')?.scrollIntoView({behavior: 'smooth'});
 });
