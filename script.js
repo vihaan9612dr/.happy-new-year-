@@ -33,7 +33,7 @@ I love you, Gudda. ❤️
 
 Forever yours. 💗`,
 
-  gift: "One more hug, just like our second date. But this time, let's never be in a hurry to let go. ❤️",
+  gift: "My Laddoo ❤️ If I could gift you one thing this New Year, it would be the ability to see yourself through my eyes. Then you'd know how precious you are to me. 241 days were beautiful. Imagine how beautiful forever could be. I promise to keep choosing you, even on difficult days. And if I could relive one moment, I'd choose that café hug all over again. Close your eyes, Gudda. Imagine I'm hugging you right now. 🤗",
 
   newYear: "Happy New Year 2027, My Laddoo! ❤️"
 
