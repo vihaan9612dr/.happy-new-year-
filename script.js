@@ -1,8 +1,6 @@
-
-// PERSONAL DETAILS
+// Our Little Universe — complete interactions + midnight celebration
 const CONFIG = {
-  partnerName: "Meri pyaari laaddoo🤌🏻",
-
+  partnerName: "Laddoo ❤️",
   letter: `My sweetest Laddoo, my Gudda ❤️
 
 241 days... and still, you make my heart feel the same little excitement that I felt when everything was new between us.
@@ -32,7 +30,6 @@ If I could relive one moment, I'd happily go back to that second date and hug yo
 I love you, Gudda. ❤️
 
 Forever yours. 💗`,
-
   gift: `My Laddoo ❤️
 
 If I could gift you one thing this New Year, it would be the ability to see yourself through my eyes. Then you'd know how precious you are to me.
@@ -44,222 +41,136 @@ I promise to keep choosing you, even on difficult days.
 And if I could relive one moment, I'd choose that café hug all over again.
 
 Close your eyes, Gudda. Imagine I'm hugging you right now. 🤗`,
-
   newYear: "Happy New Year 2027, My Laddoo! ❤️"
 };
 
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  if ($('partnerName')) $('partnerName').textContent = CONFIG.partnerName;
+  if ($('letterMessage')) $('letterMessage').textContent = CONFIG.letter;
+  if ($('giftText')) $('giftText').textContent = CONFIG.gift;
 
-// SHOW PERSONAL DETAILS
-document.addEventListener("DOMContentLoaded", () => {
+  $('beginBtn')?.addEventListener('click', () => $('memories')?.scrollIntoView({behavior:'smooth'}));
 
-  const partner = document.getElementById("partnerName");
-  const letter = document.getElementById("letterMessage");
-  const gift = document.getElementById("giftText");
-
-  if (partner) partner.textContent = CONFIG.partnerName;
-  if (letter) letter.textContent = CONFIG.letter;
-  if (gift) gift.textContent = CONFIG.gift;
-
-
-  // OPEN OUR STORY
-  document.getElementById("beginBtn")?.addEventListener("click", () => {
-    document.getElementById("memories")?.scrollIntoView({
-      behavior: "smooth"
-    });
-  });
-
-
-  // MUSIC PLAY / PAUSE
-  const music = document.getElementById("bgMusic");
-  const musicBtn = document.getElementById("musicBtn");
-
-  musicBtn?.addEventListener("click", async () => {
+  const music = $('bgMusic'), musicBtn = $('musicBtn');
+  musicBtn?.addEventListener('click', async () => {
     if (!music) return;
-
     try {
       if (music.paused) {
         await music.play();
-        musicBtn.innerHTML = "♫ <span>Pause our song</span>";
-        musicBtn.setAttribute("aria-label", "Pause music");
+        musicBtn.innerHTML = '♫ <span>Pause our song</span>';
+        musicBtn.setAttribute('aria-label','Pause music');
       } else {
         music.pause();
-        musicBtn.innerHTML = "♫ <span>Play our song</span>";
-        musicBtn.setAttribute("aria-label", "Play music");
+        musicBtn.innerHTML = '♫ <span>Play our song</span>';
+        musicBtn.setAttribute('aria-label','Play music');
       }
-    } catch (error) {
-      musicBtn.innerHTML = "♫ <span>Tap to play again</span>";
-    }
+    } catch(e) { musicBtn.innerHTML = '♫ <span>Tap to play again</span>'; }
   });
 
-
-  // OPEN / CLOSE LOVE LETTER
-  const letterBtn = document.getElementById("letterBtn");
-  const letterText = document.getElementById("letterText");
-
-  letterBtn?.addEventListener("click", () => {
+  const letterText = $('letterText'), letterBtn = $('letterBtn');
+  letterBtn?.addEventListener('click', () => {
     if (!letterText) return;
-
     letterText.hidden = !letterText.hidden;
-    letterBtn.textContent = letterText.hidden
-      ? "Open your letter ♡"
-      : "Close your letter ♡";
-
-    if (!letterText.hidden) {
-      letterText.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
-    }
+    letterBtn.textContent = letterText.hidden ? 'Open your letter ♡' : 'Close your letter ♡';
+    if (!letterText.hidden) letterText.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
 
-
-  // NEW YEAR COUNTDOWN — INDIA TIME
-  const targetDate = new Date("2027-01-01T00:00:00+05:30").getTime();
-
-  function updateCountdown() {
-    const now = Date.now();
-    let difference = targetDate - now;
-
-    const caption = document.getElementById("countdownCaption");
-
-    if (difference <= 0) {
-      ["days", "hours", "minutes", "seconds"].forEach(id => {
-        const element = document.getElementById(id);
-        if (element) element.textContent = "00";
-      });
-
-      if (caption) {
-        caption.textContent = CONFIG.newYear + " 🎉";
-      }
-      return;
-    }
-
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    difference %= 1000 * 60 * 60 * 24;
-
-    const hours = Math.floor(difference / (1000 * 60 * 60));
-    difference %= 1000 * 60 * 60;
-
-    const minutes = Math.floor(difference / (1000 * 60));
-    const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-    const values = { days, hours, minutes, seconds };
-
-    Object.entries(values).forEach(([id, value]) => {
-      const element = document.getElementById(id);
-      if (element) {
-        element.textContent = String(value).padStart(2, "0");
-      }
-    });
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-
-  // OPEN SURPRISE GIFT
-  const giftBtn = document.getElementById("giftBtn");
-  const giftMessage = document.getElementById("giftMessage");
-
-  giftBtn?.addEventListener("click", () => {
+  const giftMessage = $('giftMessage'), giftBtn = $('giftBtn');
+  giftBtn?.addEventListener('click', () => {
     if (!giftMessage) return;
-
     giftMessage.hidden = !giftMessage.hidden;
-    giftBtn.classList.toggle("gift-open", !giftMessage.hidden);
-
-    const hint = document.querySelector(".gift-hint");
-
-    if (hint) {
-      hint.textContent = giftMessage.hidden
-        ? "Tap the gift to open it"
-        : "A little hug, just for you 🤗";
-    }
-
-    if (!giftMessage.hidden) {
-      giftMessage.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
-    }
+    giftBtn.classList.toggle('open', !giftMessage.hidden);
+    const hint = document.querySelector('.gift-hint');
+    if (hint) hint.textContent = giftMessage.hidden ? 'Tap the gift to open it' : 'A little hug, just for you 🤗';
+    if (!giftMessage.hidden) giftMessage.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
 
+  // Add a full-screen New Year reveal inside the countdown section.
+  const section = document.querySelector('.countdown-section');
+  const canvas = $('fireworks');
+  if (section && canvas) {
+    const reveal = document.createElement('div');
+    reveal.id = 'newYearReveal';
+    reveal.hidden = true;
+    reveal.innerHTML = `<div class="ny-content"><p class="ny-kicker">A NEW CHAPTER FOR US</p><h2>HAPPY NEW YEAR<br><em>2027, MY LADDOO!</em> ❤️</h2><p class="ny-message">Somewhere between the stars and the sea, I’m wishing for a thousand more moments with you.</p><p class="ny-sign">I love you, Gudda. ♡</p><button class="ny-replay" type="button">Watch our fireworks again ✨</button></div>`;
+    section.appendChild(reveal);
 
-  // FIREWORKS
-  const canvas = document.getElementById("fireworks");
-  const celebrateBtn = document.getElementById("celebrateBtn");
-
-  if (canvas && celebrateBtn) {
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-    let animationRunning = false;
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = Math.max(1, rect.width);
-      canvas.height = Math.max(1, rect.height);
-    }
-
-    function burst(x, y) {
-      for (let i = 0; i < 55; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4 + 1;
-
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 65 + Math.random() * 25,
-          size: Math.random() * 3 + 1,
-          color: ["#ff78ad", "#ffc1d9", "#f8d477", "#ffffff", "#c9a5ff"][
-            Math.floor(Math.random() * 5)
-          ]
-        });
+    const ctx = canvas.getContext('2d');
+    let particles = [], animationId = null, celebrationStarted = false;
+    const resize = () => {
+      const r = section.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(r.width*dpr));
+      canvas.height = Math.max(1, Math.floor(r.height*dpr));
+      canvas.style.width = r.width+'px'; canvas.style.height = r.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    const colors = ['#ff8fbd','#ffd6e7','#ffe7a3','#c7b5ff','#ffffff','#ffb36b'];
+    function burst(x,y,count=75) {
+      for(let i=0;i<count;i++) {
+        const a=Math.PI*2*i/count, speed=1.1+Math.random()*3.7;
+        particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:75+Math.random()*35,max:110,size:1.2+Math.random()*2.2,color:colors[Math.floor(Math.random()*colors.length)]});
       }
     }
-
+    function textSparks() {
+      // Sparkling letters are drawn as tiny glowing particles, spelling the greeting.
+      const w=section.clientWidth, h=section.clientHeight;
+      const off=document.createElement('canvas'); off.width=Math.max(1,w); off.height=Math.max(1,h);
+      const o=off.getContext('2d');
+      o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
+      o.font=`bold ${Math.max(25,Math.min(58,w*0.105))}px Georgia`;
+      o.fillText('HAPPY NEW YEAR',w/2,h*0.22);
+      const data=o.getImageData(0,0,off.width,off.height).data;
+      for(let y=0;y<off.height;y+=4) for(let x=0;x<off.width;x+=4) {
+        if(data[(y*off.width+x)*4+3]>100 && Math.random()>.24) {
+          particles.push({x,y,vx:(Math.random()-.5)*.45,vy:-.35-Math.random()*.55,life:120+Math.random()*55,max:175,size:1+Math.random()*1.7,color:colors[Math.floor(Math.random()*colors.length)]});
+        }
+      }
+    }
     function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.035;
-        p.life--;
-
-        ctx.globalAlpha = Math.max(0, p.life / 85);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+      const w=section.clientWidth,h=section.clientHeight;
+      ctx.clearRect(0,0,w,h);
+      particles.forEach(p=>{
+        p.x+=p.vx; p.y+=p.vy; p.vy+=.008; p.life--;
+        ctx.globalAlpha=Math.max(0,p.life/p.max);
+        ctx.shadowBlur=12; ctx.shadowColor=p.color; ctx.fillStyle=p.color;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
       });
-
-      ctx.globalAlpha = 1;
-      particles = particles.filter(p => p.life > 0);
-
-      if (particles.length > 0) {
-        requestAnimationFrame(animate);
-      } else {
-        animationRunning = false;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
+      ctx.globalAlpha=1; ctx.shadowBlur=0;
+      particles=particles.filter(p=>p.life>0);
+      if(particles.length) animationId=requestAnimationFrame(animate); else animationId=null;
     }
+    function launchShow() {
+      resize(); particles=[];
+      const w=section.clientWidth,h=section.clientHeight;
+      textSparks();
+      for(let i=0;i<9;i++) setTimeout(()=>{burst(w*(.12+Math.random()*.76),h*(.12+Math.random()*.46),65); if(!animationId) animate();},i*430);
+      if(!animationId) animate();
+    }
+    function midnight() {
+      if(celebrationStarted) return;
+      celebrationStarted=true;
+      section.classList.add('midnight-mode');
+      reveal.hidden=false;
+      const caption=$('countdownCaption'); if(caption) caption.textContent=CONFIG.newYear;
+      const title=section.querySelector('h2'); if(title) title.hidden=true;
+      section.querySelector('.eyebrow')?.setAttribute('hidden','');
+      section.querySelector('.countdown')?.setAttribute('hidden','');
+      $('celebrateBtn')?.setAttribute('hidden','');
+      launchShow();
+    }
+    reveal.querySelector('.ny-replay').addEventListener('click',launchShow);
+    $('celebrateBtn')?.addEventListener('click',launchShow);
+    window.addEventListener('resize',resize);
 
-    celebrateBtn.addEventListener("click", () => {
-      resizeCanvas();
-
-      burst(canvas.width * 0.25, canvas.height * 0.35);
-      burst(canvas.width * 0.5, canvas.height * 0.25);
-      burst(canvas.width * 0.75, canvas.height * 0.4);
-
-      if (!animationRunning) {
-        animationRunning = true;
-        animate();
-      }
-    });
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+    const target = new Date('2027-01-01T00:00:00+05:30').getTime();
+    function updateCountdown() {
+      const diff=target-Date.now();
+      if(diff<=0) { ['days','hours','minutes','seconds'].forEach(id=>{if($(id)) $(id).textContent='00';}); midnight(); return; }
+      const vals={days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)};
+      Object.entries(vals).forEach(([id,v])=>{if($(id)) $(id).textContent=String(v).padStart(2,'0');});
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
   }
-
 });
