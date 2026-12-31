@@ -50,7 +50,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if ($('letterMessage')) $('letterMessage').textContent = CONFIG.letter;
   if ($('giftText')) $('giftText').textContent = CONFIG.gift;
 
-  $('beginBtn')?.addEventListener('click', () => $('memories')?.scrollIntoView({behavior:'smooth'}));
+  $('beginBtn')?.addEventListener('click', async () => {
+  const music = $('bgMusic');
+  const musicBtn = $('musicBtn');
+
+  try {
+    await music.play();
+    musicBtn.innerHTML = '♫ <span>Pause our song</span>';
+    musicBtn.setAttribute('aria-label', 'Pause music');
+  } catch (error) {
+    console.log('Tap Play our song to start music');
+  }
+
+  $('#memories')?.scrollIntoView({behavior: 'smooth'});
+});
 
   const music = $('bgMusic'), musicBtn = $('musicBtn');
   musicBtn?.addEventListener('click', async () => {
