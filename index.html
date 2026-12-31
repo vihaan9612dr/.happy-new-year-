@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="A little digital world made just for you.">
+  <title>Our Little Universe ✨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home">♡ our little universe</a>
+    <button id="musicBtn" class="music-btn" aria-label="Play music">♫ <span>Play our song</span></button>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="sparkle">✦ ✧ ✦</div>
+      <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+      <h1>Hey, <span id="partnerName">My Favourite Person</span> <span class="pink">♡</span></h1>
+      <p class="hero-copy">I made a tiny world to keep our favourite moments close.</p>
+      <button class="primary-btn" id="beginBtn">Open our story <span>→</span></button>
+      <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
+      <div class="hero-heart" aria-hidden="true">♡</div>
+    </section>
+
+    <section id="memories" class="section memories">
+      <p class="eyebrow">CHAPTER ONE</p>
+      <h2>Little moments,<br><em>big feelings.</em></h2>
+      <p class="section-copy">Some of my happiest memories have you in them.</p>
+      <div class="memory-grid">
+        <article class="memory-card tilt-left">
+          <div class="photo-frame"><img src="assets/memory-1.jpg" alt="Our first favourite memory" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>Add your photo</small></div></div>
+          <p>the beginning of something lovely</p>
+        </article>
+        <article class="memory-card tilt-right">
+          <div class="photo-frame"><img src="assets/memory-2.jpg" alt="A happy moment together" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">✿<small>Add your photo</small></div></div>
+          <p>one of my favourite days</p>
+        </article>
+        <article class="memory-card tilt-left">
+          <div class="photo-frame"><img src="assets/memory-3.jpg" alt="A special memory" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">☁<small>Add your photo</small></div></div>
+          <p>you make ordinary days magic</p>
+        </article>
+        <article class="memory-card tilt-right">
+          <div class="photo-frame"><img src="assets/memory-4.jpg" alt="Another special memory" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="photo-placeholder">♡<small>Add your photo</small></div></div>
+          <p>and so many more to come</p>
+        </article>
+      </div>
+      <p class="tiny-note">A few snapshots from our little universe ✨</p>
+    </section>
+
+    <section class="section note-section">
+      <div class="letter-card">
+        <div class="letter-icon">💌</div>
+        <p class="eyebrow">A NOTE FROM MY HEART</p>
+        <h2>For you,<br><em>always.</em></h2>
+        <p class="letter-teaser">There are a few things I want you to know...</p>
+        <button class="outline-btn" id="letterBtn">Open your letter ♡</button>
+        <div id="letterText" class="letter-text" hidden>
+          <p id="letterMessage">Thank you for being part of my story. You made this year sweeter in ways I can't fully put into words. I hope the new year brings you happiness, peace, beautiful surprises and countless reasons to smile. Whatever the next chapter holds, I'm grateful for every little moment with you. Here's to more memories together. ❤️</p>
+          <span class="signature">with all my love ♡</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section countdown-section">
+      <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+      <h2>Counting down to<br><em>more us.</em></h2>
+      <div class="countdown" aria-live="polite">
+        <div><strong id="days">00</strong><span>DAYS</span></div>
+        <b>:</b><div><strong id="hours">00</strong><span>HOURS</span></div>
+        <b>:</b><div><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <b>:</b><div><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+      <p id="countdownCaption" class="section-copy">Until 2027 brings us another page to write.</p>
+      <button class="primary-btn" id="celebrateBtn">Make a little magic ✨</button>
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="section gift-section">
+      <p class="eyebrow">ONE LAST LITTLE THING</p>
+      <h2>There's a surprise<br><em>waiting for you.</em></h2>
+      <button id="giftBtn" class="gift-button" aria-label="Open your surprise gift">
+        <span class="gift-bow">♡</span><span class="gift-lid"></span><span class="gift-box"></span>
+      </button>
+      <p class="gift-hint">Tap the gift to open it</p>
+      <div id="giftMessage" class="gift-message" hidden>
+        <div class="gift-heart">💗</div>
+        <h3>My wish for us</h3>
+        <p id="giftText">More laughter, more late-night talks, more little adventures, and a thousand reasons to choose happiness together. Happy New Year, my favourite human. ❤️</p>
+      </div>
+    </section>
+
+    <section class="final-section">
+      <div class="final-stars">✧ · ˚ · ✦ · ˚ · ✧</div>
+      <p class="eyebrow">HAPPY NEW YEAR 2027</p>
+      <h2>To more memories,<br>more magic,<br><em>more us.</em></h2>
+      <p>Made with love, just for you.</p>
+      <div class="final-heart">♡</div>
+      <p class="tiny-note">Forever starts with the little things.</p>
+    </section>
+  </main>
+  <footer>made with ♡ · just for you</footer>
+  <audio id="bgMusic" loop preload="none"><source src="assets/our-song.mp3" type="audio/mpeg"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
